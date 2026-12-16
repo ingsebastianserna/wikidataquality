@@ -138,7 +138,7 @@
                         un motor algorítmico de conciliación poblacional (Record Linkage), un pipeline de pre-auditoría
                         automatizado para la validación previa de RIPS/FEV, un tablero de control (Business
                         Intelligence) y un marco
-                        metodológico de mejora continua alimentado por la analítica diagnóstica de glosas.
+                        metodológico de mejora continua alimentado por la analítica diagnóstica de devoluciones y rechazos.
                     </p>
                 </div>
 
@@ -164,13 +164,12 @@
 
                     <p>
                         <strong>Rendimiento Computacional:</strong> El pipeline de pre-auditoría no debe generar
-                        bloqueos ni degradar los tiempos de respuesta del sistema transaccional de producción (HIS/ERP),
-                        procesando lotes de al menos 10.000 atenciones en menos de 15 minutos en el entorno desacoplado.
+                        bloqueos ni degradar los tiempos de respuesta de Sissgo, la plataforma de producción de RETINHER, porque trabaja sobre archivos exportados y no sobre la plataforma. Debe procesar lotes de al menos 10.000 atenciones en menos de 15 minutos en el entorno desacoplado.</p><div style="border-left:4px solid #d97706;background:rgba(217,119,6,0.08);padding:12px 16px;border-radius:6px;margin:12px 0"><p><strong>Nota de control de cambios.</strong> La propuesta asumía una réplica de la base de datos SQL. Sissgo no permite ese acceso y entrega reportes en Excel y JSON, por lo que el pipeline carga esos archivos exportados. El alcance funcional y el presupuesto no cambian; cambian la fuente de datos del Entregable 5 y la base del Entregable 7, que analiza devoluciones y rechazos y no glosas (el contrato es capitado). Ver Fase 1, supuesto 1.</p></div><p>
                     </p>
 
                     <p>
                         <strong>Aprobación Multidisciplinar:</strong> Validación y firma formal de conformidad técnica
-                        por parte de la Dirección de Sistemas/TI y de conformidad clínico-operativa por parte de la
+                        por parte de la ingeniera de sistemas de RETINHER y de conformidad clínico-operativa por parte de la
                         Coordinación de Facturación y Auditoría Médica de RETINHER.
                     </p>
                 </div>
@@ -199,18 +198,16 @@
                     </p>
 
                     <p>
-                        <strong>•</strong> Pipeline programado (scripts de reglas de validación en Python/SQL) para
-                        auditar lotes de RIPS/FEV previos a su radicación.
+                        <strong>•</strong> Pipeline programado (scripts de reglas de validación en Python/SQL) que carga los archivos exportados de Sissgo para auditar lotes de RIPS/FEV previos a su radicación.
                     </p>
 
                     <p>
                         <strong>•</strong> Tablero analítico interactivo en Power BI / Metabase para el monitoreo de
-                        indicadores de calidad del dato, efectividad de radicación y riesgo proyectado de glosas.
+                        indicadores de calidad del dato, efectividad de radicación y riesgo proyectado de devolución.
                     </p>
 
                     <p>
-                        <strong>•</strong> Protocolo formal de calibración continua y realimentación analítica de causas
-                        de glosas históricas.
+                        <strong>•</strong> Protocolo formal de calibración continua y realimentación analítica de causas de las devoluciones y rechazos.
                     </p>
 
                     <p>
@@ -222,8 +219,8 @@
                 <div class="text-content">
                     <h3>Límite del Proyecto (Exclusiones)</h3>
                     <p>
-                        <strong>•</strong> Desarrollo o sustitución del software transaccional hospitalario existente
-                        (HIS), ERP contable o módulo de historia clínica de RETINHER.
+                        <strong>•</strong> Desarrollo o sustitución del software transaccional existente
+                        o de cualquiera de los módulos de Sissgo (historia clínica, citas, facturación y contabilidad).
                     </p>
 
                     <p>
@@ -237,8 +234,7 @@
                     </p>
 
                     <p>
-                        <strong>•</strong> Gestión operativa diaria de radicación de facturas o radicación de respuestas
-                        a glosas ante las EPS (responsabilidad permanente del departamento de facturación
+                        <strong>•</strong> Gestión operativa diaria de radicación de facturas o corrección de devoluciones y rechazos ante la EPS (responsabilidad permanente del departamento de facturación
                         institucional).
                     </p>
 
@@ -294,8 +290,7 @@
                             <tr>
                                 <td><strong>[1.2.3]</strong> Data Lineage</td>
                                 <td>Levantamiento de diagramas de flujo de datos (DFD) que ilustran el ciclo del dato
-                                    desde la admisión del usuario, pasando por el software asistencial y la base de
-                                    datos SQL, hasta la extracción contable de facturación.</td>
+                                    desde la admisión del usuario, pasando por Sissgo (historia clínica, citas y facturación), hasta la generación del RIPS y la factura electrónica y su radicación en Zonaser Prestador.</td>
                                 <td>Primer entregable.</td>
                                 <td>Líder de Analítica e Ingeniería de Datos</td>
                             </tr>
@@ -312,7 +307,7 @@
                             <tr>
                                 <td><strong>[1.4.3]</strong> Desarrollo del Algoritmo de Record Linkage</td>
                                 <td>Programación del script de homologación y cruce automático entre el censo oficial de
-                                    afiliados de la EPS y la tabla de usuarios registrados en el HIS de RETINHER.</td>
+                                    afiliados de la EPS y el reporte de usuarios registrados en Sissgo.</td>
                                 <td>Tercer entregable.</td>
                                 <td>Líder de Analítica e Ingeniería de Datos</td>
                             </tr>
@@ -337,7 +332,7 @@
                             <tr>
                                 <td><strong>[1.6.2]</strong> Despliegue del Dashboard Analítico</td>
                                 <td>Configuración de vistas analíticas interactivas para el monitoreo del Data Quality
-                                    Index (DQI), tasa de errores detectados y proyección de cartera glosable</td>
+                                    Index (DQI), tasa de errores detectados y proyección de paquetes con riesgo de devolución</td>
                                 <td>Sexto entregable.</td>
                                 <td>Líder de Analítica e Ingeniería de Datos</td>
                             </tr>
@@ -435,7 +430,7 @@
                         <tbody>
                             <tr>
                                 <td>Infraestructura de Servidores y Almacenamiento</td>
-                                <td>Servidor de base de datos SQL para réplicas y ejecución de pipelines batch</td>
+                                <td>Almacenamiento y base de datos para los archivos exportados de Sissgo y ejecución de pipelines batch</td>
                                 <td>Aportado por RETINHER IPS (Capacidad instalada)</td>
                                 <td>$0 (In-house)</td>
                             </tr>
@@ -566,7 +561,7 @@
                 <div class="team-grid">
                     <div class="team-member">
                         <div class="member-details">
-                            <h3>Paquete 1.6.4: Marco de Mejora Continua y Analítica Diagnóstica de Glosas (A13 -
+                            <h3>Paquete 1.6.4: Marco de Mejora Continua y Analítica Diagnóstica de Devoluciones y Rechazos (A13 -
                                 Entregable 7)</h3>
                             <p><strong>Perfil:</strong> Líder de Auditoría Médica y Procesos Clínicos</p>
                             <p><strong>Dedicación:</strong> 60 horas técnicas.</p>

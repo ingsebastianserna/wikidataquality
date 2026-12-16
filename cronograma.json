@@ -77,8 +77,8 @@
     {
       "id": "A03",
       "tipo": "actividad",
-      "nombre": "Análisis de esquemas relacionales, diccionarios de datos y extracción en bases de datos HIS/ERP",
-      "corto": "Esquemas y extracción de bases HIS/ERP",
+      "nombre": "Análisis de reportes, diccionarios de campos y exportaciones de Sissgo (Excel y JSON)",
+      "corto": "Reportes y exportaciones de Sissgo",
       "responsable": "analitica",
       "responsable_nombre": "Líder de Analítica e Ingeniería de Datos",
       "inicio": "2026-11-18",
@@ -294,7 +294,7 @@
     {
       "id": "A13",
       "tipo": "actividad",
-      "nombre": "Diseño e institucionalización del marco de mejora continua, retroalimentación y aprendizaje de glosas (Paquete 1.6.4 - Entregable 7)",
+      "nombre": "Diseño e institucionalización del marco de mejora continua, retroalimentación y aprendizaje de devoluciones y rechazos (Paquete 1.6.4 - Entregable 7)",
       "corto": "Marco de mejora continua (E7)",
       "responsable": "auditoria",
       "responsable_nombre": "Líder de Auditoría Médica y Procesos Clínicos",

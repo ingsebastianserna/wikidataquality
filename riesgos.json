@@ -7,16 +7,16 @@
   "riesgos": [
     {
       "id": "RSG-01",
-      "riesgo": "Degradación del rendimiento en software de producción (HIS)",
+      "riesgo": "Degradación del rendimiento en la plataforma de producción (Sissgo)",
       "categoria": "Técnico / Infraestructura",
-      "causa": "Extracción masiva de consultas para el pipeline sobre el motor transaccional",
+      "causa": "Exportaciones masivas de reportes desde Sissgo en horario de atención, o consultas del pipeline sobre la plataforma en producción",
       "probabilidad": 2,
       "impacto": 4,
       "severidad": 8,
       "nivel": "Medio",
       "estrategia": "Mitigar",
-      "preventivo": "Desacoplamiento arquitectural: extracción sobre réplica de solo lectura y procesos ETL nocturnos fuera de horario asistencial",
-      "contingencia": "Desconectar el pipeline de la red local y procesar validaciones mediante volcados en archivos planos comprimidos (CSV/Parquet)"
+      "preventivo": "Desacoplamiento arquitectural: el pipeline trabaja solo sobre archivos exportados de Sissgo (Excel y JSON), cargados en un entorno separado, y las exportaciones grandes se programan fuera del horario asistencial",
+      "contingencia": "Suspender las exportaciones masivas y procesar validaciones con volcados en archivos planos comprimidos (CSV/Parquet) ya descargados"
     },
     {
       "id": "RSG-02",
@@ -28,7 +28,7 @@
       "severidad": 12,
       "nivel": "Medio",
       "estrategia": "Mitigar",
-      "preventivo": "Talleres de sensibilización sobre impacto financiero;  creación de plantillas rápidas y catálogos favoritos en el HIS",
+      "preventivo": "Talleres de sensibilización sobre impacto financiero;  creación de plantillas rápidas y catálogos favoritos en Sissgo",
       "contingencia": "Intervención formal de la Dirección Médica estableciendo obligatoriedad del dato para auditoría interna de historias clínicas"
     },
     {
@@ -100,27 +100,27 @@
       "id": "RSG-08",
       "riesgo": "Ruptura u omisión en la adopción del marco de mejora continua (Paquete 1.6.4)",
       "categoria": "Procesos / Gestión Calidad",
-      "causa": "Falta de registro sistemático de las respuestas y motivos reales de glosa emitidos por la EPS",
+      "causa": "Falta de registro sistemático de las devoluciones y rechazos que notifica la EPS (línea, campo y motivo); hoy no existe un informe histórico",
       "probabilidad": 3,
       "impacto": 4,
       "severidad": 12,
       "nivel": "Medio",
       "estrategia": "Mitigar",
-      "preventivo": "Estandarización de una interfaz simplificada para el cargue y categorización de glosas al cierre de cada radicación mensual",
+      "preventivo": "Estandarización de una plantilla simplificada para registrar y categorizar las devoluciones y rechazos de cada radicación mensual",
       "contingencia": "Institucionalización de un Comité Quincenal de Calidad del Dato con asistencia obligatoria de Facturación, Auditoría y Sistemas"
     },
     {
       "id": "RSG-09",
-      "riesgo": "Retraso en la habilitación de accesos y diccionarios de datos por parte de TI",
-      "categoria": "Técnico / Dependencia interna",
-      "causa": "Réplica de solo lectura del HIS entregada tarde y diccionario de datos incompleto, lo que frena el análisis de esquemas y la extracción (A03)",
+      "riesgo": "Dependencia del proveedor de Sissgo para las exportaciones y el diccionario de campos",
+      "categoria": "Técnico / Dependencia de proveedor",
+      "causa": "Sissgo no permite réplica ni acceso directo a la base de datos: los datos salen solo en Excel y JSON, el proveedor se contacta por teléfono y correo y su respuesta tarda, y el RIPS no incluye lateralidad, lo que frena el análisis de campos y la extracción (A03)",
       "probabilidad": 4,
       "impacto": 3,
       "severidad": 12,
       "nivel": "Medio",
       "estrategia": "Mitigar",
-      "preventivo": "Acta de requerimientos con fechas comprometidas y sesión semanal fija con la Dirección de Sistemas/TI; lista de accesos necesarios por actividad",
-      "contingencia": "Avanzar el linaje con los flujos levantados en A02 y solicitar volcados planos acordados con el DBA mientras se habilita la réplica"
+      "preventivo": "Definir con la ingeniera de sistemas, desde el inicio, la lista de reportes y campos a exportar por actividad, con una sesión semanal fija y un canal acordado con el proveedor",
+      "contingencia": "Avanzar el linaje con los flujos levantados en A02 y con los reportes ya disponibles, y solicitar al proveedor los campos faltantes por escrito mientras se atiende la solicitud"
     }
   ]
 }

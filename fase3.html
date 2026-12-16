@@ -135,7 +135,7 @@
                         complementario, articulando las directrices de gerencia de proyectos del estándar PMBOK con las
                         mejores prácticas de la ingeniería de software, la ciencia de datos y la auditoría clínica
                         hospitalaria. Esta gobernanza asegura que cada decisión analítica responda al marco normativo
-                        vigente de salud en Colombia (Resoluciones 510/2022, 2806/2022 y 2275/2023 de MinSalud para
+                        vigente de salud en Colombia (Resolución 948 de 2026 de MinSalud, vigente desde el 19 de mayo de 2026, para
                         RIPS/FEV) y a las particularidades de contratación per cápita de RETINHER IPS con sus
                         Entidades Promotoras de Salud (EPS).
                     </p>
@@ -180,11 +180,9 @@
                         <div class="member-avatar avatar-indigo">💻</div>
                         <div class="member-details">
                             <h4>Líder de Analítica e Ingeniería de Datos</h4>
-                            <p><strong>Responsabilidades:</strong> arquitectura del flujo de datos, extracción y
-                                peritaje de tablas maestras del HIS, modelado e implementación del motor de <em>Record
+                            <p><strong>Responsabilidades:</strong> arquitectura del flujo de datos, extracción y peritaje de los reportes maestros exportados desde Sissgo, modelado e implementación del motor de <em>Record
                                     Linkage</em>, desarrollo del pipeline ETL en Python/SQL, compuertas analíticas de
-                                calidad, tablero BI (Power BI / Metabase) y soporte técnico del entorno de
-                                staging.<br><strong>Dedicación:</strong> 470 horas en 25 semanas (~19 h semanales).</p>
+                                calidad, tablero BI (Power BI / Metabase) y soporte técnico del entorno de trabajo (<em>staging</em>) con los archivos exportados.<br><strong>Dedicación:</strong> 470 horas en 25 semanas (~19 h semanales).</p>
                         </div>
                     </div>
                 </div>
@@ -197,8 +195,7 @@
                             <p><strong>Responsabilidades:</strong> mapeo y estandarización del flujo clínico, taxonomía
                                 de riesgos de información DAMA-DMBOK, codificación de la matriz de reglas clínicas
                                 cruzadas (CIE-10 vs. CUPS y CUM), parametrización contractual per cápita, marco de
-                                mejora continua (Paquete 1.6.4 / Entregable 7) y análisis de causa raíz sobre históricos
-                                de glosas.<br><strong>Dedicación:</strong> 380 horas en 25 semanas (~15 h semanales).
+                                mejora continua (Paquete 1.6.4 / Entregable 7) y análisis de causa raíz sobre las devoluciones y rechazos de la EPS.<br><strong>Dedicación:</strong> 380 horas en 25 semanas (~15 h semanales).
                             </p>
                         </div>
                     </div>
@@ -209,11 +206,9 @@
                         <div class="member-avatar avatar-emerald">🏢</div>
                         <div class="member-details">
                             <h4>Contrapartes Técnicas Institucionales (RETINHER IPS)</h4>
-                            <p><strong>Dirección de Sistemas e Infraestructura TI:</strong> servidor de staging, vistas
-                                de solo lectura, réplicas nocturnas de la base SQL del HIS/ERP, accesos seguros y
-                                acompañamiento en pruebas de integración.<br><strong>Coordinación de Facturación y
+                            <p><strong>Sistemas (Ing. María Alejandra Miranda Bedoya):</strong> administración de Sissgo, generación de los reportes en Excel y JSON, canal con el proveedor del software y acompañamiento en pruebas de integración.<br><strong>Coordinación de Facturación y
                                     Cuentas Médicas:</strong> lotes históricos anonimizados de facturación y RIPS,
-                                expedientes y respuestas a glosas, validación funcional de alertas y aprobación de la
+                                expedientes y devoluciones recibidas de la EPS, validación funcional de alertas y aprobación de la
                                 interfaz de pre-auditoría.<br><strong>Personal Asistencial y de Admisiones:</strong>
                                 registro clínico estructurado y validación censal rigurosa en el primer contacto con el
                                 usuario.</p>
@@ -285,7 +280,7 @@
                             </tr>
                             <tr>
                                 <td><strong>1.2.2 / A03</strong></td>
-                                <td>Análisis de diccionarios de datos, llaves foráneas y esquemas SQL del HIS/ERP</td>
+                                <td>Análisis de los reportes y diccionarios de campos exportables de Sissgo (Excel y JSON)</td>
                                 <td class="raci-cell"><span class="raci raci-ar">A / R</span></td>
                                 <td class="raci-cell"><span class="raci raci-c">C</span></td>
                                 <td class="raci-cell"><span class="raci raci-i">I</span></td>
@@ -370,8 +365,7 @@
                             </tr>
                             <tr>
                                 <td><strong>1.5.4 / A11</strong></td>
-                                <td>Pruebas funcionales de pre-validación con lotes transaccionales históricos en
-                                    staging</td>
+                                <td>Pruebas funcionales de pre-validación con lotes históricos exportados de Sissgo</td>
                                 <td class="raci-cell"><span class="raci raci-r">R</span></td>
                                 <td class="raci-cell"><span class="raci raci-ar">A / R</span></td>
                                 <td class="raci-cell"><span class="raci raci-i">I</span></td>
@@ -392,7 +386,7 @@
                             </tr>
                             <tr>
                                 <td><strong>1.6.4 / A13</strong></td>
-                                <td>Implementación del Marco de Mejora Continua y retroalimentación de glosas
+                                <td>Implementación del Marco de Mejora Continua y retroalimentación de devoluciones y rechazos
                                     <strong>(Entregable 7)</strong></td>
                                 <td class="raci-cell"><span class="raci raci-c">C</span></td>
                                 <td class="raci-cell"><span class="raci raci-ar">A / R</span></td>
@@ -436,11 +430,7 @@
                         <div class="member-avatar avatar-indigo">🧱</div>
                         <div class="member-details">
                             <h4>Arquitectura desacoplada y ambiente de staging</h4>
-                            <p>Para mitigar el riesgo RSG-01 (degradación del sistema transaccional HIS) se despliega
-                                una réplica de solo lectura (<em>Staging Area</em>). Perfilamiento, entrenamiento de
-                                reglas, cruces censales y pre-auditoría se ejecutan solo allí. Las extracciones desde
-                                producción corren como rutinas <em>batch</em> entre las 02:00 a.m. y las 04:00 a.m., sin
-                                bloqueos de tablas durante la consulta diurna.</p>
+                            <p>Sissgo es una plataforma en la nube que integra historia clínica, citas, facturación y contabilidad, y entrega los datos como reportes en Excel y JSON. Para mitigar el riesgo RSG-01 (afectar la operación de Sissgo) el proyecto no consulta la plataforma en producción: perfilamiento, entrenamiento de reglas, cruces con el censo de la EPS y pre-auditoría se ejecutan sobre los archivos exportados, cargados en un entorno de trabajo separado (<em>Staging Area</em>). La exportación la genera la ingeniera de sistemas de RETINHER de forma periódica.</p><div style="border-left:4px solid #d97706;background:rgba(217,119,6,0.08);padding:12px 16px;border-radius:6px;margin-top:12px"><p><strong>Control de cambios al supuesto de acceso a datos.</strong> El supuesto inicial era disponer de acceso de solo lectura o de una réplica de la base de datos SQL de RETINHER. En la ejecución se verificó que el software que opera la IPS (Sissgo) no permite ese acceso, y que lo que ofrece son reportes en Excel y JSON. Por eso el supuesto se sustituye así: el pipeline carga archivos exportados en lugar de extraer desde una réplica. El cambio afecta al Entregable 5 (la fuente de datos del pipeline) y al Entregable 7 (que analiza devoluciones y rechazos, porque no existen históricos de glosas en un contrato capitado). No cambia el objetivo, el alcance funcional ni el presupuesto.</p></div><p></p>
                         </div>
                     </div>
                 </div>
@@ -474,8 +464,7 @@
                         pseudoaleatorias canónicas (<code>PACIENTE_ID_XXXXX</code>) y las direcciones se generalizan a
                         sector o código DANE municipal.</p>
                     <p><strong>3. Control de accesos basado en roles (RBAC):</strong> el acceso a staging y a las bases
-                        analíticas se restringe a las credenciales autenticadas de los dos co-gerentes y el DBA de
-                        RETINHER, con auditoría de todos los logs de consulta.</p>
+                        analíticas se restringe a las credenciales autenticadas de los co-gerentes del proyecto y de la ingeniera de sistemas de RETINHER, con auditoría de todos los logs de consulta.</p>
                 </div>
             </section>
 
@@ -495,14 +484,13 @@
                     dato
                     clínico o administrativo, erradicando la inspección tardía en la que las inconsistencias se
                     descubren
-                    mediante glosas y rechazos de la EPS al final del ciclo de facturación.
+                    mediante devoluciones y rechazos de la EPS al final del ciclo de facturación.
                 </div>
                 <div class="text-content">
                     <p style="margin-top:1rem">
                         El plan se rige por el marco <strong>DAMA-DMBOK</strong> (<em>Data Management Body of
                             Knowledge</em>) adaptado al ecosistema de interoperabilidad en salud de Colombia,
-                        articulando las
-                        Resoluciones 510/2022, 2806/2022 y 2275/2023 de MinSalud para la validación obligatoria de los
+                        articulando la Resolución 948 de 2026 de MinSalud (vigente desde el 19 de mayo de 2026) para la validación obligatoria de los
                         esquemas de Factura Electrónica de Venta (FEV) y Registros Individuales de Prestación de
                         Servicios de Salud (RIPS).
                     </p>
@@ -560,7 +548,7 @@
                         <div class="member-details">
                             <h4>Unicidad</h4>
                             <p>Ausencia de registros duplicados para una misma atención (mismo usuario, fecha, hora y
-                                profesional), evitando glosas por sobrefacturación o cobro doble.</p>
+                                profesional), evitando rechazos por doble cobro de una misma atención. Se distingue de la atención bilateral legítima: el RIPS no tiene campo de lateralidad, por lo que dos líneas iguales pueden ser dos ojos.</p>
                         </div>
                     </div>
                     <div class="team-member">
@@ -651,8 +639,7 @@
                                 <td>Calidad Global</td>
                                 <td>
                                     <div class="formula"><b>TAPR</b><span class="op">=</span><span
-                                            class="par">(</span><span class="frac"><span>Registros FEV/RIPS Aceptados
-                                                sin Glosa Técnica</span><span>Total Registros Radicados ante la
+                                            class="par">(</span><span class="frac"><span>Registros FEV/RIPS Aceptados sin Devolución ni Rechazo</span><span>Total Registros Radicados ante la
                                                 EPS</span></span><span class="par">)</span><span class="op">× 100</span>
                                     </div>
                                 </td>
@@ -665,9 +652,7 @@
                                 <td>Retroalimentación</td>
                                 <td>
                                     <div class="formula"><b>IAMC</b><span class="op">=</span><span
-                                            class="par">(</span><span class="frac"><span>Glosas Notificadas con Causa
-                                                Raíz Parametrizada</span><span>Total Glosas y Devoluciones Notificadas
-                                                por EPS</span></span><span class="par">)</span><span class="op">×
+                                            class="par">(</span><span class="frac"><span>Devoluciones y Rechazos con Causa Raíz Parametrizada</span><span>Total Devoluciones y Rechazos Notificados por la EPS</span></span><span class="par">)</span><span class="op">×
                                             100</span></div>
                                 </td>
                                 <td><span class="pill-badge badge-low">100,0%</span></td>
@@ -680,8 +665,7 @@
 
                 <div class="text-content">
                     <h3 class="gantt-subtitle">Puntos de Control y Auditoría de Calidad (Quality Checkpoints)</h3>
-                    <p>Flujo de cada lote desde el software HIS de RETINHER (extracción por <em>batch</em> nocturno)
-                        hasta la radicación.</p>
+                    <p>Flujo de cada lote desde Sissgo (exportación en Excel y JSON) hasta la radicación en Zonaser Prestador, que debe quedar hecha antes del día 15 del mes para dejar margen de corrección antes del día 20.</p>
                 </div>
                 <ol class="checkpoints">
                     <li>
@@ -690,7 +674,7 @@
                         </div>
                         <p class="cp-rule">¿ICD = 100% y TCS = 100%? <span class="pill-badge badge-high">No: rechazo a
                                 facturación</span> <span class="pill-badge badge-low">Sí: avanza</span></p>
-                        <p>Se ejecuta automáticamente al concluir la extracción desde la réplica en staging. El script
+                        <p>Se ejecuta automáticamente al cargar la exportación de Sissgo en el entorno de trabajo. El script
                             parsea los registros contra los esquemas canónicos y diccionarios de tipos. Todo lote con
                             nulos en llaves primarias, identificaciones incompletas o fechas fuera de rango se segrega
                             en un repositorio de cuarentena con un log detallado de error para facturación.</p>
@@ -716,8 +700,7 @@
                                 class="pill-badge badge-low">Sí: avanza</span></p>
                         <p>El algoritmo de <em>Record Linkage</em> compara las atenciones contra el censo maestro
                             mensual de la EPS y el catálogo de metadatos contractuales. Las prestaciones de usuarios
-                            inactivos o de tecnologías excluidas del acuerdo per cápita se extraen del paquete para no
-                            generar glosas masivas, derivándolas a cobro por evento o autorización previa.</p>
+                            inactivos o de tecnologías excluidas del acuerdo per cápita se extraen del paquete para que la EPS no rechace esas líneas por cobertura (RETINHER tendría 20 días para corregir), derivándolas a cobro por evento o autorización previa.</p>
                     </li>
                     <li>
                         <div class="cp-head"><span class="cp-num">4</span>
@@ -775,8 +758,8 @@
                                 <td><em>Status Report</em> Quincenal formal y Acta de Comité firmada</td>
                             </tr>
                             <tr>
-                                <td><strong>Sesión de Arquitectura y Requerimientos con TI</strong></td>
-                                <td>Dirección de Sistemas / TI, Co-Gerente Informático</td>
+                                <td><strong>Sesión de Arquitectura y Requerimientos con Sistemas</strong></td>
+                                <td>Ing. María Alejandra Miranda Bedoya (Sistemas), Co-Gerente Informático</td>
                                 <td>Microsoft Teams / Sala de Sistemas</td>
                                 <td>Semanal</td>
                                 <td>Líder de Analítica e Ingeniería de Datos</td>
@@ -859,7 +842,7 @@
                                 2</span><b>Interdepartamental</b><em>Resolución en &lt; 48 horas hábiles</em></div>
                         <p><strong>Actores:</strong> Co-Gerentes de Proyecto y Jefaturas de Área (Sistemas o
                             Facturación).</p>
-                        <p><strong>Alcance:</strong> tiempos de extracción en staging, acceso a bases históricas,
+                        <p><strong>Alcance:</strong> tiempos de exportación desde Sissgo, acceso a reportes históricos,
                             inconsistencias en catálogos de tarifas o resistencia del personal de admisiones.</p>
                         <p><strong>Mecanismo:</strong> sesión extraordinaria de concertación técnica con acta de
                             compromiso.</p>
@@ -887,149 +870,119 @@
                 </div>
 
                 <div class="text-content">
-                    <h3>Evaluación Financiera y Retorno de Inversión (ROI)</h3>
-                    <p><strong>Parámetros de entrada (línea base RETINHER IPS)</strong></p>
+                    <h3>Protección del pago anticipado mensual</h3>
+                    <p>RETINHER opera con un único contrato de capitación con pago anticipado (contrato No. 21611,
+                        renovado en agosto de 2025 con el mismo número y vigente hasta mayo de 2027). Como el contrato es
+                        capitado, no existe la figura de glosa: cuando la factura o los RIPS traen errores, la EPS los
+                        devuelve y el pago del mes se retrasa hasta que se corrijan. Por eso el valor del proyecto se
+                        mide en proteger ese pago mensual y en evitar el retrabajo, y no en recuperar glosas.</p>
+                    <p><strong>Parámetros de entrada (datos informados por RETINHER)</strong></p>
                 </div>
                 <div class="risk-kpis">
                     <div class="risk-kpi risk-kpi--total"><b>$69,7 M</b><span>Inversión total (COP)</span></div>
-                    <div class="risk-kpi risk-kpi--Alto"><b>$110 – 120 M</b><span>Facturación mensual per cápita
-                            contratada (COP)</span></div>
-                    <div class="risk-kpi risk-kpi--Medio"><b>70% – 85%</b><span>Eficacia proyectada del pipeline
-                            Pre-RIPS/FEV</span></div>
-                    <div class="risk-kpi risk-kpi--Bajo"><b>$165,5 – 205,3 M</b><span>Beneficio bruto anual en régimen
+                    <div class="risk-kpi risk-kpi--Alto"><b>$120 – 125 M</b><span>Pago mensual promedio del contrato
+                            (COP)</span></div>
+                    <div class="risk-kpi risk-kpi--Medio"><b>5</b><span>Devoluciones con pago retrasado un mes desde
+                            2025</span></div>
+                    <div class="risk-kpi risk-kpi--Bajo"><b>$3,1 – 3,2 M</b><span>Costo directo de cada devolución
                             (COP)</span></div>
                 </div>
-                <div class="text-content">
-                    <p>
-                        <strong>Inversión total:</strong> consolidado oficial de la Fase 2: $63.750.000 COP en 850 horas
-                        de consultoría y gerencia especializada, $2.700.000 COP en gastos directos de papelería,
-                        logística y manuales, y $3.322.500 COP de reserva de contingencia (5%) para la matriz de
-                        riesgos.
-                    </p>
-                    <p>
-                        <strong>Por qué importa la calidad del dato:</strong> RETINHER factura aproximadamente
-                        $110.000.000 a $120.000.000 COP cada mes bajo modalidad per cápita (se usa $115.000.000 como
-                        valor de referencia, es decir, unos $1.380.000.000 al año). Cuando los lotes RIPS/FEV no
-                        cumplen los estándares, la EPS retrasa el pago mensual. Ese retraso tiene dos efectos: un costo
-                        financiero medible (la IPS debe financiar con capital de trabajo el dinero que no recibe a
-                        tiempo) y un riesgo de liquidez, porque el ingreso mensual cubre nómina, proveedores y
-                        operación asistencial.
-                    </p>
-                    <p>
-                        <strong>Cartera expuesta a glosas técnicas prevenibles:</strong> $180.000.000 COP/año (cerca
-                        del 13% de la facturación anual) en retenciones y débitos de las EPS originados por causas de
-                        datos: discordancia diagnóstico vs. CUPS, datos demográficos erróneos, usuarios fuera del censo
-                        per cápita y duplicidades.
-                    </p>
-                    <p>
-                        <strong>Supuestos del modelo:</strong> costo de financiación del capital de trabajo de 2%
-                        mensual; el pago retrasado se difiere un mes completo; el ahorro operativo equivale a las
-                        horas extras de 2 analistas de facturación ($1.200.000 por analista al mes). Se presentan dos
-                        escenarios: el <em>esperado</em>, con el pipeline plenamente efectivo desde el primer mes, y el
-                        <em>realista</em>, con menor eficacia y una adopción gradual por parte de las áreas.
-                    </p>
-                </div>
 
+                <div class="text-content">
+                    <h3 class="gantt-subtitle">1. Exposición</h3>
+                    <p>El contrato cubre 132.040 afiliados activos (corte del 7 de diciembre de 2026), lo que equivale a
+                        un pago de entre $909 y $947 por afiliado al mes. Ese ingreso mensual de $120 a $125 millones
+                        financia nómina, proveedores y operación asistencial. Si el paquete de facturas y RIPS se
+                        devuelve y no se corrige antes del día 20 del mes, queda como extemporáneo y puede condicionar el
+                        pago anticipado del mes siguiente.</p>
+                    <h3 class="gantt-subtitle">2. Antecedente real</h3>
+                    <p>Desde 2025 la EPS ha devuelto el paquete en cinco ocasiones, y cada vez el pago se retrasó un mes.
+                        RETINHER identificó que las causas fueron errores de tipificación: números de identificación
+                        incompletos, información faltante e inconsistencia con los códigos CUPS. La EPS informa en qué
+                        línea y campo está el error, pero solo después de la radicación, porque RETINHER no tiene un
+                        filtro interno previo. Tampoco existe un informe histórico de devoluciones (la EPS no lo ha
+                        entregado y RETINHER no lo lleva), por lo que la línea base se levanta en las primeras semanas de
+                        ejecución del proyecto.</p>
+                    <h3 class="gantt-subtitle">3. Costo de cada devolución y costo anual</h3>
+                </div>
                 <div class="table-container">
                     <table class="modern-table">
                         <thead>
                             <tr>
                                 <th>Concepto</th>
-                                <th>Escenario esperado</th>
-                                <th>Escenario realista</th>
+                                <th>Cálculo</th>
+                                <th>Valor (COP)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Eficacia del pipeline</strong></td>
-                                <td>85%</td>
-                                <td>70%</td>
+                                <td><strong>Costo financiero del pago retrasado</strong></td>
+                                <td>$122.500.000 (punto medio) × 2,25% mensual</td>
+                                <td>$2.756.250</td>
                             </tr>
                             <tr>
-                                <td><strong>Entrada en operación</strong></td>
-                                <td>Beneficio pleno desde el mes 1</td>
-                                <td>Gradual: 30% (meses 1 a 3), 60% (meses 4 a 6) y 100% desde el mes 7</td>
+                                <td><strong>Auxiliar contratado para la corrección</strong></td>
+                                <td>$67.667 por día × 5 a 7 días</td>
+                                <td>$338.335 a $473.669</td>
                             </tr>
                             <tr>
-                                <td><strong>Glosas evitadas</strong><br><span class="small-text text-muted">$180.000.000
-                                        × eficacia</span></td>
-                                <td>$153.000.000</td>
-                                <td>$126.000.000</td>
+                                <td><strong>Total directo por devolución</strong></td>
+                                <td>Suma de los dos conceptos anteriores</td>
+                                <td><strong>$3,09 a $3,23 millones</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Costo financiero evitado por pagos retrasados</strong><br><span
-                                        class="small-text text-muted">$115.000.000 × 2% × 12 meses × eficacia</span>
-                                </td>
-                                <td>$23.460.000</td>
-                                <td>$19.320.000</td>
+                                <td><strong>Costo directo anual esperado</strong></td>
+                                <td>2,6 a 3,0 devoluciones por año</td>
+                                <td><strong>$8,1 a $9,7 millones</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Ahorro operativo (horas extras y reprocesos)</strong><br><span
-                                        class="small-text text-muted">$28.800.000 × factor de eficacia</span></td>
-                                <td>$28.800.000</td>
-                                <td>$20.160.000</td>
+                                <td><strong>Pago mensual que se retrasa cada año</strong></td>
+                                <td>2,6 a 3,0 eventos × $122,5 M</td>
+                                <td>$320 a $368 millones</td>
                             </tr>
                             <tr>
-                                <td><strong>Beneficio bruto anual en régimen</strong></td>
-                                <td><strong>$205.260.000</strong></td>
-                                <td><strong>$165.480.000</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Beneficio acumulado en los primeros 12 meses</strong></td>
-                                <td>$205.260.000</td>
-                                <td>$119.973.000</td>
+                                <td><strong>Horas de la ingeniera de sistemas por devolución</strong></td>
+                                <td>6 horas diarias × 5 a 7 días</td>
+                                <td>30 a 42 horas (no se monetiza: es personal de planta)</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="text-content">
-                    <h3 class="gantt-subtitle">Cálculo del ROI (horizonte de 12 meses)</h3>
-                </div>
-                <div class="formula formula-lg">
-                    <b>ROI</b> = ( <span class="frac"><span>Beneficio Acumulado a 12 meses − Inversión
-                            Total</span><span>Inversión Total del Proyecto</span></span> ) × 100
-                    <br><br>
-                    <b>Escenario esperado:</b> ( <span class="frac"><span>$205.260.000 −
-                            $69.772.500</span><span>$69.772.500</span></span> ) × 100 = <span
-                        class="result">194,18%</span>
-                    <br><br>
-                    <b>Escenario realista:</b> ( <span class="frac"><span>$119.973.000 −
-                            $69.772.500</span><span>$69.772.500</span></span> ) × 100 = <span
-                        class="result">71,95%</span>
-                </div>
-                <div class="text-content">
-                    <p><em>Interpretación:</em> en el escenario esperado, por cada peso invertido RETINHER recupera el
-                        capital y obtiene una ganancia neta adicional de <strong>$1,94 COP</strong> en los primeros 12
-                        meses de operación. En el escenario realista, por la menor eficacia y la adopción gradual, esa
-                        ganancia es de <strong>$0,72 COP</strong> en el primer año; a 24 meses asciende a
-                        <strong>309%</strong>, porque el beneficio ya opera a régimen completo.</p>
-                    <h3>Periodo de recuperación del capital (Payback)</h3>
-                </div>
-                <div class="formula formula-lg">
-                    <b>Escenario esperado:</b> beneficio mensual = $205.260.000 / 12 = $17.105.000 COP/mes
-                    <br>
-                    <b>Payback</b> = <span class="frac"><span>$69.772.500</span><span>$17.105.000</span></span> = <span
-                        class="result">4,1 meses</span>
-                    <br><br>
-                    <b>Escenario realista:</b> beneficio mensual en régimen = $165.480.000 / 12 = $13.790.000 COP/mes
-                    <br>
-                    Acumulado a 6 meses (30% × 3 meses + 60% × 3 meses): $37.233.000. Faltan $32.539.500, que se cubren
-                    a $13.790.000/mes en 2,4 meses adicionales.
-                    <br>
-                    <b>Payback</b> = 6 + 2,4 = <span class="result">8,4 meses</span>
-                </div>
-                <div class="text-content">
-                    <p><em>Conclusión:</em> contando desde la salida en vivo (22 de abril de 2027), la inversión se
-                        recupera entre el <strong>mes 4 (aprox. agosto de 2027)</strong> en el escenario esperado y el
-                        <strong>mes 8 o 9 (aprox. enero de 2028)</strong> en el escenario realista. Para la
-                        planeación financiera de RETINHER se recomienda tomar el escenario realista como referencia.</p>
-                    <p><em>Alcance y limitaciones:</em> las cifras son estimaciones que dependen de los supuestos
-                        indicados y deben validarse con los datos reales de glosas y de pagos de la EPS. El cálculo no
-                        descuenta el valor del dinero en el tiempo, no incluye costos de mantenimiento posteriores al
-                        cierre del proyecto y no valora el riesgo de liquidez, cuyo efecto supera el costo financiero
-                        del retraso. Dentro del rango de facturación de $110 a $120 millones, el resultado cambia poco
-                        (menos de $1,3 millones al año en el costo financiero evitado).</p>
+                    <h3 class="gantt-subtitle">4. Lectura honesta del resultado</h3>
+                    <p>Con solo el costo directo, la inversión de $69.772.500 se recuperaría en unos 7 a 9 años, o tras
+                        22 a 23 devoluciones evitadas. Es decir, este proyecto no se justifica como una inversión con
+                        retorno financiero directo. Se justifica por tres razones que el cálculo anterior no
+                        captura:</p>
+                    <ul>
+                        <li><strong>Liquidez:</strong> cada devolución deja sin ingreso, durante un mes, una operación que
+                            depende de $120 a $125 millones mensuales.</li>
+                        <li><strong>Retrabajo evitado:</strong> entre 30 y 42 horas de la ingeniera de sistemas por evento
+                            se dedican a corregir en lugar de sostener la plataforma.</li>
+                        <li><strong>Crecimiento:</strong> se espera que el contrato se renueve con más afiliados, por lo
+                            que el volumen expuesto crece y el horizonte de beneficio supera la vigencia actual (mayo de
+                            2027); el proyecto cierra el 22 de abril de 2027.</li>
+                    </ul>
+                    <p>Una consecuencia de diseño: como la corrección toma de 5 a 7 días, los archivos deben radicarse a
+                        más tardar hacia el día 13 al 15 de cada mes para alcanzar a corregir antes del día 20. Los
+                        controles previos del pipeline se organizan alrededor de esa fecha.</p>
+                    <h3 class="gantt-subtitle">5. Supuestos declarados</h3>
+                    <ul>
+                        <li><strong>Costo de financiación:</strong> 2,25% mensual, tasa informada por RETINHER, que
+                            financia el retraso con bancos.</li>
+                        <li><strong>Frecuencia:</strong> cinco devoluciones desde 2025, en una ventana de 20 a 23 meses
+                            (la fecha exacta de la primera no está documentada), es decir, entre 2,6 y 3,0 por año.</li>
+                        <li><strong>Duración del retraso:</strong> un mes por devolución, como ha ocurrido hasta ahora.</li>
+                        <li><strong>Auxiliar temporal:</strong> se contrata solo durante la corrección, a $67.667 por día
+                            trabajado. El tiempo de la ingeniera no se suma porque es costo fijo de planta.</li>
+                        <li><strong>Eficacia del pipeline:</strong> no está medida. La meta del proyecto es una
+                            aceptación del 75% en la primera radicación, y se comprobará contra la línea base que se
+                            levante; por eso no se presentan ahorros ni porcentajes de reducción como resultado.</li>
+                    </ul>
+                    <p><em>Alcance y limitaciones:</em> el cálculo no descuenta el valor del dinero en el tiempo, no
+                        incluye costos de mantenimiento posteriores al cierre del proyecto y no valora el riesgo de
+                        liquidez, cuyo efecto supera el costo financiero del retraso.</p>
                 </div>
 
                 <div class="text-content">
@@ -1043,13 +996,13 @@
                             <h5>💰 Financiero</h5>
                             <ul>
                                 <li>Desembolso presupuestal controlado dentro del techo de $69,7 M COP.</li>
-                                <li>Cero gasto en software comercial mediante stack Python/SQL Open Source.</li>
+                                <li>Cero gasto en software comercial mediante stack Python/SQL de código abierto.</li>
                             </ul>
                         </div>
                         <div class="rm-block">
                             <h5>🤝 Social y humano</h5>
                             <ul>
-                                <li>Capacitación técnica de 40 colaboradores en calidad de datos y auditoría médica.
+                                <li>Capacitación del personal de admisión, facturación y asistencial en calidad del dato y en el uso correcto de los campos obligatorios.
                                 </li>
                                 <li>Menos tensiones interáreas gracias a reglas claras en el catálogo de metadatos.</li>
                             </ul>
@@ -1058,7 +1011,7 @@
                             <h5>⚙️ Operativo</h5>
                             <ul>
                                 <li>Linaje del dato 100% documentado.</li>
-                                <li>Pruebas en servidor de staging sin afectar el sistema transaccional.</li>
+                                <li>Pruebas sobre archivos exportados de Sissgo, sin afectar la operación diaria.</li>
                             </ul>
                         </div>
                     </div>
@@ -1068,8 +1021,8 @@
                         <div class="rm-block">
                             <h5>💰 Financiero</h5>
                             <ul>
-                                <li>Recuperación del capital invertido en el escenario esperado (aprox. 4 meses después de la salida en vivo).</li>
-                                <li>Disminución sostenida de entre 70% y 85% en el valor de glosas y devoluciones per cápita.</li>
+                                <li>Menos pagos mensuales retrasados: la meta es no repetir las devoluciones por errores de tipificación (línea base: cinco desde 2025).</li>
+                                <li>Reducción sostenida del costo directo de cada devolución ($3,1 a $3,2 millones por evento).</li>
                             </ul>
                         </div>
                         <div class="rm-block">
@@ -1082,7 +1035,7 @@
                         <div class="rm-block">
                             <h5>⚙️ Operativo</h5>
                             <ul>
-                                <li>Reducción del 65% en el tiempo de corte y preparación mensual de paquetes RIPS.</li>
+                                <li>Menor tiempo de corte y preparación mensual del paquete RIPS, medido contra la línea base que se levante en el primer mes.</li>
                             </ul>
                         </div>
                     </div>
@@ -1092,8 +1045,8 @@
                         <div class="rm-block">
                             <h5>💰 Financiero</h5>
                             <ul>
-                                <li>Beneficio recurrente estimado de entre $165 M y $205 M COP anuales; recuperación del capital en el escenario realista (aprox. 8 a 9 meses después de la salida en vivo).</li>
-                                <li>Preservación permanente de la liquidez y del flujo de caja mensual.</li>
+                                <li>Protección recurrente del pago mensual de $120 a $125 M COP y del flujo de caja, con un contrato que se espera renovar con más afiliados.</li>
+                                <li>Menor dependencia del financiamiento bancario (2,25% mensual) para cubrir los meses de retraso.</li>
                             </ul>
                         </div>
                         <div class="rm-block">
@@ -1122,8 +1075,8 @@
                         <div class="member-avatar avatar-indigo">🧘</div>
                         <div class="member-details">
                             <h4>Erradicación del burnout en cuentas médicas</h4>
-                            <p>Las semanas de cierre y radicación suelen someter a auxiliares y coordinadores a jornadas
-                                extensas y alta presión ante el temor a rechazos masivos. El pipeline sustituye la
+                            <p>Cuando hay una devolución, la corrección toma de 5 a 7 jornadas de unas 6 horas, y las semanas de cierre y radicación suelen someter a auxiliares y coordinadores a jornadas
+                                extensas y alta presión ante el temor a una devolución del paquete completo. El pipeline sustituye la
                                 revisión manual registro por registro por alertas tempranas, convirtiendo una labor
                                 estresante en una rutina controlada y permitiendo balancear la vida laboral y personal.
                             </p>
@@ -1142,7 +1095,7 @@
                         <div class="member-avatar avatar-red">🤲</div>
                         <div class="member-details">
                             <h4>Armonización del clima organizacional</h4>
-                            <p>Las glosas generan señalamientos entre médicos (por omitir diagnósticos) y facturadores
+                            <p>Las devoluciones generan señalamientos entre médicos (por omitir diagnósticos) y facturadores
                                 (por demorar cuentas). Un catálogo transparente de reglas clínicas cruzadas y
                                 validaciones objetivas elimina la subjetividad y fomenta la cooperación basada en
                                 hechos.</p>

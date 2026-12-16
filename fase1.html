@@ -147,8 +147,7 @@
                         (CIE-10), incoherencias
                         con tecnologías en salud (CUPS/CUM) y discrepancias frente a la base censal contratada. Esto
                         ocasiona retenciones masivas de cartera, elevados costos operativos en reprocesos manuales y
-                        riesgo de glosas y
-                        sanciones contractuales.
+                        riesgo de devoluciones del paquete, retraso del pago mensual y sanciones contractuales.
                     </p>
                     <p>
                         El proyecto justifica la adopción de principios de Gobierno del Dato, Pipelines ETL e Ingeniería
@@ -166,7 +165,7 @@
                         validación y detección temprana de anomalías sobre la data asistencial, contractual y
                         poblacional, con el propósito de
                         garantizar la consistencia multidimensional de la información RIPS/FEV, reducir al mínimo los errores internos
-                        prevenibles y mitigar el riesgo de devoluciones y glosas atribuibles a la institución.
+                        prevenibles y mitigar el riesgo de devoluciones y rechazos atribuibles a la institución.
                     </p>
 
                     <h3>Objetivos Específicos</h3>
@@ -177,7 +176,7 @@
                     </p>
                     <p>
                         <b>2.</b> Modelar y priorizar los riesgos de calidad de la información: Cuantificar y
-                        categorizar los riesgos que generan glosas bajo las dimensiones de completitud, conformidad,
+                        categorizar los riesgos que generan devoluciones y rechazos bajo las dimensiones de completitud, conformidad,
                         consistencia lógica, unicidad y oportunidad.
                     </p>
                     <p>
@@ -196,11 +195,11 @@
                     </p>
                     <p>
                         <b>6.</b> Implementar tableros de control analítico (Business Intelligence): Visualizar
-                        indicadores de consistencia, tasa de glosas proyectadas y efectividad de radicación.
+                        indicadores de consistencia, tasa de devoluciones proyectadas y efectividad de radicación.
                     </p>
                     <p>
                         <b>7.</b> Establecer un ciclo de analítica prescriptiva y mejora continua: Realimentar las
-                        reglas del motor a partir del aprendizaje y análisis de causas de glosas históricas.
+                        reglas del motor a partir del aprendizaje y análisis de causas de las devoluciones y rechazos.
                     </p>
                 </div>
 
@@ -295,7 +294,7 @@
                         exigidas para la factura electrónica de venta en salud. Con este desarrollo, se busca
                         identificar y gestionar de manera anticipada las inconsistencias, omisiones y anomalías
                         presentes en los lotes de información, reduciendo la probabilidad
-                        de devoluciones, rechazos y glosas asociadas a errores detectables antes de la radicación.
+                        de devoluciones y rechazos asociados a errores detectables antes de la radicación.
                     </p>
 
                     <p>
@@ -304,8 +303,7 @@
                         integral del ciclo de facturación y de los principales indicadores
                         asociados a la calidad de los datos. Este tablero comprenderá la consolidación y visualización
                         de indicadores relacionados con la consistencia de los lotes procesados, el índice integral de
-                        calidad del dato, las proyecciones de riesgo de glosa
-                        técnica y la tasa de efectividad en la aceptación de cuentas durante la primera radicación ante
+                        calidad del dato, las proyecciones de riesgo de devolución y la tasa de efectividad en la aceptación de cuentas durante la primera radicación ante
                         la EPS, entre otros indicadores relevantes para la gestión del proceso. Asimismo, permitirá
                         disponer de mecanismos de consulta, seguimiento y análisis
                         que faciliten la identificación de tendencias, desviaciones y puntos críticos a lo largo de la
@@ -316,17 +314,16 @@
                     </p>
 
                     <p>
-                        <b>Séptimo entregable (Marco de mejora continua y analítica diagnóstica de glosas):</b>
+                        <b>Séptimo entregable (Marco de mejora continua y analítica diagnóstica de devoluciones y rechazos):</b>
                         Desarrollar e implementar un marco metodológico y analítico de mejora continua que permita
-                        procesar y analizar los históricos de devoluciones, respuestas a objeciones y glosas
-                        aplicadas por el asegurador, con el propósito de identificar patrones recurrentes, causas raíz y
+                        procesar y analizar las devoluciones y rechazos que notifica el asegurador (línea y campo con error) y las respuestas de corrección de RETINHER, tomando como línea base los paquetes devueltos desde 2025 que la IPS pueda reconstruir, con el propósito de identificar patrones recurrentes, causas raíz y
                         puntos de origen asociados a las inconsistencias detectadas durante el proceso de facturación.
                         Este marco comprenderá mecanismos de retroalimentación
                         orientados a ajustar y calibrar progresivamente las reglas del motor de validación, así como la
                         generación de directrices correctivas dirigidas a los procesos y puntos de origen del registro
                         clínico y administrativo dentro de la institución. Con este
                         desarrollo, se busca establecer un ciclo permanente de aprendizaje y retroalimentación que
-                        permita transformar el comportamiento histórico de las glosas en conocimiento accionable,
+                        permita transformar el comportamiento histórico de las devoluciones en conocimiento accionable,
                         fortaleciendo los controles preventivos y reduciendo progresivamente
                         la recurrencia de errores que afectan la calidad de la información y la efectividad de la
                         facturación.
@@ -361,8 +358,7 @@
                                 <td><strong>Líder Asistencial y Auditoría</strong></td>
                                 <td>Profesional de la Salud</td>
                                 <td>Modelado del proceso asistencial, codificación de reglas clínicas cruzadas (CIE-10
-                                    vs. CUPS), parametrización de condiciones contractuales per cápita, análisis de
-                                    causas de glosas y diseño de controles preventivos.</td>
+                                    vs. CUPS), parametrización de condiciones contractuales per cápita, análisis de causas de devoluciones y diseño de controles preventivos.</td>
                             </tr>
 
                             <tr>
@@ -375,15 +371,14 @@
                             <tr>
                                 <td><strong>Líder de Facturación y Cuentas Médicas</strong></td>
                                 <td>Facturador Senior RETINHER</td>
-                                <td>Suministro de bases históricas de glosas, definición de reglas operativas de
+                                <td>Suministro de los paquetes devueltos por la EPS y sus correcciones, definición de reglas operativas de
                                     liquidación y validación de las alertas del pre-validador.</td>
                             </tr>
 
                             <tr>
                                 <td><strong>Líder de TI / Sistemas</strong></td>
-                                <td>Ingeniero de Sistemas / Administrador BD RETINHER</td>
-                                <td>Suministro de diccionarios de datos, concesión de accesos de lectura/réplicas y
-                                    apoyo en el despliegue del pipeline sobre infraestructura local</td>
+                                <td>Ingeniera de Sistemas (administradora de Sissgo) RETINHER</td>
+                                <td>Suministro de reportes y diccionarios de campos exportados de Sissgo (Excel y JSON), canal con el proveedor del software y apoyo en el despliegue del pipeline sobre infraestructura local</td>
                             </tr>
                         </tbody>
                     </table>
@@ -401,9 +396,18 @@
                 <div class="text-content">
                     <h3>Supuestos</h3>
                     <p>
-                        <b>1.</b> Disponibilidad de acceso de solo lectura o esquemas de réplica de las bases de datos
-                        transaccionales de RETINHER (HIS y Facturación)
+                        <b>1.</b> Disponibilidad de los datos de RETINHER mediante los reportes en Excel y JSON que genera Sissgo, la plataforma que integra historia clínica, citas y facturación. <em>(Supuesto modificado: ver nota de control de cambios.)</em>
                     </p>
+                    <div style="border-left:4px solid #d97706;background:rgba(217,119,6,0.08);padding:12px 16px;border-radius:6px;margin:12px 0">
+                        <p><strong>Nota de control de cambios (supuesto 1).</strong> En la propuesta inicial se asumía
+                            acceso de solo lectura, o una réplica, a la base de datos SQL de RETINHER. Durante la
+                            ejecución se verificó que Sissgo, el software que opera la IPS, no permite ese acceso y
+                            entrega los datos como reportes en Excel y JSON. El supuesto se sustituye por la carga de
+                            esos archivos exportados en un entorno de trabajo separado. Esto cambia la fuente de datos del
+                            pipeline (Entregable 5) y hace que el Entregable 7 analice devoluciones y rechazos, porque en
+                            un contrato capitado no hay glosas. El objetivo, el alcance funcional y el presupuesto no
+                            cambian.</p>
+                    </div>
 
                     <p>
                         <b>2.</b> Suministro periódico y oportuno de las bases maestras de población capitada por parte
@@ -411,8 +415,7 @@
                     </p>
 
                     <p>
-                        <b>3.</b> Disponibilidad del historial consolidado de glosas, devoluciones y soportes del último
-                        semestre para el entrenamiento de reglas.
+                        <b>3.</b> Disponibilidad de las devoluciones y rechazos recibidos de la EPS y de los soportes del último semestre para el entrenamiento de reglas. Hoy no existe un informe histórico consolidado de devoluciones, por lo que se levanta una línea base en las primeras semanas de ejecución.
                     </p>
 
                     <p>
@@ -475,7 +478,7 @@
                             <tr>
                                 <td><strong>Gerencia General</strong></td>
                                 <td>Interno</td>
-                                <td>Disminuir las glosas, asegurar el recaudo íntegro de la capitación y disponer de
+                                <td>Evitar devoluciones del paquete que retrasen el pago mensual, asegurar el recaudo íntegro de la capitación y disponer de
                                     visibilidad analítica del negocio.</td>
                                 <td><span class="pill-badge badge-medhigh">Alto</span></td>
                                 <td><span class="pill-badge badge-medhigh">Alto</span></td>
@@ -521,10 +524,8 @@
 
                         <tbody>
                             <tr>
-                                <td><strong>Dirección de Sistemas/TI</strong></td>
-                                <td></td>
-                                <td>Garantizar la integridad, seguridad y estabilidad de las bases de datos
-                                    institucionales sin sobrecargas por procesos analíticos.</td>
+                                <td><strong>Sistemas (Ing. María Alejandra Miranda Bedoya)</strong></td> <td></td>
+                                <td>Garantizar la integridad, seguridad y estabilidad de Sissgo sin sobrecargas por procesos analíticos.</td>
                                 <td><span class="pill-badge badge-med">Medio</span></td>
                                 <td><span class="pill-badge badge-medhigh">Alto</span></td>
                                 <td><span class="pill-badge badge-medhigh">Alta</span></td>
@@ -606,18 +607,14 @@
                             </tr>
 
                             <tr>
-                                <td><strong>Dirección de Sistemas/TI</strong></td>
-                                <td><span class="pill-badge badge-med">Mantener Satisfecho</span></td>
-                                <td>Habilitación de réplicas de datos y despliegue del pipeline.</td>
-                                <td>Socialización de requerimientos de arquitectura, optimización de consultas SQL y
-                                    acuerdos de seguridad.</td>
+                                <td><strong>Sistemas (Ing. María Alejandra Miranda Bedoya)</strong></td> <td><span class="pill-badge badge-med">Mantener Satisfecho</span></td> <td>Generación periódica de los reportes en Excel y JSON de Sissgo y despliegue del pipeline.</td> <td>Socialización de requerimientos de arquitectura, definición de los reportes a exportar y acuerdos de seguridad.</td>
                                 <td>Semanal</td>
                             </tr>
 
                             <tr>
                                 <td><strong>Coordinación de Facturación</strong></td>
                                 <td><span class="pill-badge badge-null">Mantener Informado</span></td>
-                                <td>Usuarios directos del validador y fuentes de casuística de glosa.</td>
+                                <td>Usuarios directos del validador y fuentes de casuística de devoluciones y rechazos.</td>
                                 <td>Talleres de diseño de reglas de negocio, validación de alertas de pre-auditoría y
                                     capacitación operativa.</td>
                                 <td>Semanal</td>
@@ -665,8 +662,7 @@
                             <h4>Sostenibilidad Financiera y Protección del Flujo de Fondos</h4>
                             <p>
                                 Asegura el flujo de caja continuo bajo modalidad per cápita al erradicar las
-                                inconsistencias de datos que provocan retenciones de pago y glosas masivas por parte de
-                                las EPS
+                                inconsistencias de datos que provocan devoluciones del paquete y retrasos del pago mensual por parte de la EPS
                             </p>
                         </div>
                     </div>
@@ -727,8 +723,7 @@
                         <div class="member-details">
                             <h4>Económicos</h4>
                             <p>
-                                Reducción esperada de entre el 70% y el 85% en glosas técnicas prevenibles, alcance del 75% de
-                                efectividad en primera radicación y protección del recaudo per cápita institucional.
+                                Protección del pago anticipado mensual de $120 a $125 millones, con una meta del 75% de efectividad en primera radicación y una reducción de las devoluciones por errores de tipificación (cinco desde 2025).
                             </p>
                         </div>
                     </div>
